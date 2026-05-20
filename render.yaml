@@ -1,0 +1,57 @@
+services:
+  - type: web
+    plan: starter
+    name: documenso
+    env: docker
+    region: virginia
+    autoDeploy: false
+    repo: https://github.com/isanchez18/documenso-render.git
+    envVars:
+      - key: NEXT_PRIVATE_DATABASE_URL
+        fromDatabase:
+          name: documenso-db
+          property: connectionString
+      - key: NEXT_PRIVATE_DIRECT_DATABASE_URL
+        fromDatabase:
+          name: documenso-db
+          property: connectionString
+      - key: NEXT_PUBLIC_WEBAPP_URL
+        value: https://sign.contractlawmiami.com
+      - key: NEXT_PRIVATE_INTERNAL_WEBAPP_URL
+        value: http://localhost:3000
+      - key: PORT
+        value: "3000"
+      - key: NEXT_PUBLIC_UPLOAD_TRANSPORT
+        value: database
+      - key: NEXT_PRIVATE_SIGNING_TRANSPORT
+        value: local
+      - key: NEXT_PRIVATE_SIGNING_LOCAL_FILE_CONTENTS
+        sync: false
+      - key: NEXT_PRIVATE_SMTP_TRANSPORT
+        value: smtp-auth
+      - key: NEXT_PRIVATE_SMTP_HOST
+        value: pblf-agent
+      - key: NEXT_PRIVATE_SMTP_PORT
+        value: "2525"
+      - key: NEXT_PRIVATE_SMTP_USERNAME
+        value: docuseal
+      - key: NEXT_PRIVATE_SMTP_PASSWORD
+        sync: false
+      - key: NEXT_PRIVATE_SMTP_SECURE
+        value: "false"
+      - key: NEXT_PRIVATE_SMTP_UNSAFE_IGNORE_TLS
+        value: "true"
+      - key: NEXT_PRIVATE_SMTP_FROM_NAME
+        value: Portalatin Business Law Firm
+      - key: NEXT_PRIVATE_SMTP_FROM_ADDRESS
+        value: mindy@contractlawmiami.com
+      - key: NEXTAUTH_SECRET
+        sync: false
+      - key: NEXT_PRIVATE_ENCRYPTION_KEY
+        sync: false
+      - key: NEXT_PRIVATE_ENCRYPTION_SECONDARY_KEY
+        sync: false
+databases:
+  - name: documenso-db
+    plan: basic-256mb
+    region: virginia
