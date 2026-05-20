@@ -1,0 +1,1 @@
+FROM documenso/documenso:latest
